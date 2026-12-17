@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TRAMI Electronics · Lắp ráp bo mạch điện tử PCBA tại Việt Nam</title>
+<meta name="description" content="TRAMI Electronics: lắp ráp PCBA, SMT, THT, box build và kiểm thử cho nhà sản xuất thiết bị điện tử. Báo giá trong 24 giờ.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M8 10h16M16 10v13' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='23' r='3' fill='%231F4BFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{--bg:#fff;--sf:#F3F4F5;--ink:#0D0E10;--mu:#5C6066;--ln:rgba(13,14,16,.12);--ac:#1F4BFF;--acs:#EBEFFF;--r:8px}
+*{box-sizing:border-box}html,body{margin:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}a{color:inherit}
+img{display:block;max-width:100%}:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:4px}
+.mono{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.w{max-width:1360px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* topbar */
+.util{background:var(--ink);color:rgba(255,255,255,.75);font-size:13px}
+.util .w{display:flex;gap:22px;align-items:center;height:36px}.util a{text-decoration:none}.util a:hover{color:#fff}.util .sp{flex:1}
+.util b{color:#fff;font-weight:500}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.sc{border-color:var(--ln)}
+header .w{display:flex;align-items:center;height:72px;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{height:30px;width:auto}
+.logo .wm{font-weight:600;font-size:19px;letter-spacing:.06em}.logo .wm span{font-weight:400;color:var(--mu);letter-spacing:0;font-size:14px;margin-left:6px}
+nav.mn{display:flex;gap:26px;font-size:15px;margin-left:18px}nav.mn a{text-decoration:none;color:#33363B}nav.mn a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:7px}
+header .sp{flex:1}
+.lang{font-size:14px;color:var(--mu)}.lang b{color:var(--ink);font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:var(--r);font-weight:500;font-size:15px;background:var(--ink);color:#fff;text-decoration:none;white-space:nowrap;transition:background .15s}
+.btn:hover{background:var(--ac)}.btn.ac{background:var(--ac)}.btn.ac:hover{background:#163BD6}
+.btn.ln{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.btn.ln:hover{background:var(--sf)}
+.btn.wl{background:#fff;color:var(--ink)}.btn.wl:hover{background:var(--acs)}
+.btn.sm{height:40px;padding:0 16px;font-size:14px}
+.mb{display:none;width:44px;height:44px;place-items:center}
+/* hero */
+.hero{padding:clamp(40px,6vw,80px) 0 0}
+.hero h1{font-size:clamp(46px,7.6vw,124px);line-height:.95;letter-spacing:-.045em;font-weight:600;margin:0;max-width:12ch}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.hrow{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:34px}
+.hrow p{font-size:clamp(17px,1.4vw,20px);color:#2E3136;max-width:46ch;margin:0}
+.hrow .cta{display:flex;gap:10px;flex-wrap:wrap}
+.himg{position:relative;margin-top:clamp(36px,5vw,64px);border-radius:12px;overflow:hidden;aspect-ratio:21/9}
+.himg img{width:100%;height:100%;object-fit:cover}
+.spec{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(13,14,16,.78);backdrop-filter:blur(8px);color:#fff}
+.spec div{padding:18px 22px;border-left:1px solid rgba(255,255,255,.14)}.spec div:first-child{border-left:0}
+.spec b{display:block;font-size:clamp(22px,2.2vw,32px);font-weight:500;letter-spacing:-.02em}.spec span{font-size:13px;color:rgba(255,255,255,.7)}
+/* clients strip */
+.trust{display:flex;align-items:center;gap:clamp(22px,4vw,56px);padding:34px 0;border-bottom:1px solid var(--ln);flex-wrap:wrap;color:var(--mu);font-size:14px}
+.trust .c{display:flex;gap:10px;align-items:center;color:var(--ink);font-weight:500}
+.trust .c svg{width:20px;height:20px;stroke:var(--ac);fill:none;stroke-width:1.8}
+/* sections */
+.sec{padding:clamp(80px,10vw,144px) 0}
+.lb{font-size:15px;color:var(--mu);margin:0 0 16px}
+h2{font-size:clamp(36px,4.8vw,72px);line-height:1;letter-spacing:-.04em;font-weight:600;margin:0;max-width:15ch}
+.lead{font-size:19px;color:#2E3136;max-width:50ch;margin:22px 0 0}
+.sh{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+/* services tabs */
+.svc{display:grid;grid-template-columns:360px 1fr;gap:clamp(28px,5vw,72px);margin-top:56px;border-top:1px solid var(--ink)}
+.tabs{display:flex;flex-direction:column}
+.tabs button{display:grid;grid-template-columns:1fr auto;gap:10px;text-align:left;padding:20px 0;border-bottom:1px solid var(--ln);font-size:clamp(19px,1.6vw,23px);color:#7A7E84;transition:color .15s}
+.tabs button span{font-size:13px;color:var(--mu)}.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink)}.tabs button[aria-selected=true]::after{content:"";grid-column:1/-1;height:2px;background:var(--ac);margin-top:14px;margin-bottom:-21px}
+.panel{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;padding-top:28px}
+.panel img{border-radius:10px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.panel h3{font-size:30px;letter-spacing:-.02em;font-weight:500;margin:0 0 12px}.panel p{color:#2E3136;margin:0 0 22px}
+.kv{border-top:1px solid var(--ln)}.kv div{display:grid;grid-template-columns:1fr auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--ln);font-size:15px}.kv dt{color:var(--mu)}.kv dd{margin:0;text-align:right}
+/* macro */
+.fb{position:relative;height:min(78vh,760px);overflow:hidden}.fb img{width:100%;height:100%;object-fit:cover}
+.fb .tx{position:absolute;left:0;right:0;bottom:clamp(28px,5vw,64px);color:#fff}
+.fb h2{color:#fff;max-width:17ch}
+/* capability table */
+.cap{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.cap table{width:100%;border-collapse:collapse;font-size:15.5px}
+.cap caption{text-align:left;font-weight:500;font-size:17px;padding:0 0 12px;border-bottom:1px solid var(--ink)}
+.cap th{text-align:left;font-weight:400;color:var(--mu);padding:12px 0;border-bottom:1px solid var(--ln);width:52%}
+.cap td{padding:12px 0;border-bottom:1px solid var(--ln);text-align:right}
+/* industries */
+.ind{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.ind figure{margin:0}.ind img{border-radius:10px;width:100%;aspect-ratio:3/4;object-fit:cover}
+.ind figure:nth-child(even){margin-top:56px}
+.ind h3{font-size:20px;font-weight:500;margin:14px 0 4px}.ind p{margin:0;font-size:14.5px;color:var(--mu)}
+/* process */
+.dk{background:var(--ink);color:#fff}.dk .lb{color:rgba(255,255,255,.55)}.dk .lead{color:rgba(255,255,255,.78)}
+.proc{display:grid;grid-template-columns:repeat(6,1fr);margin-top:64px;border-top:1px solid rgba(255,255,255,.22)}
+.proc li{list-style:none;padding:22px 22px 0 0;position:relative}
+.proc li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--ac)}
+.proc b{display:block;font-weight:400;font-size:13px;color:rgba(255,255,255,.5);margin-bottom:22px}
+.proc h3{font-size:20px;font-weight:500;margin:0 0 8px}.proc p{margin:0;font-size:14.5px;color:rgba(255,255,255,.7)}
+.proc ol{padding:0;margin:0;display:contents}
+/* factory gallery */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:16px;margin-top:56px}
+.gal figure{margin:0}.gal img{border-radius:10px;width:100%;height:100%;object-fit:cover}
+.gal .a{grid-row:1/3}.gal .a img{min-height:560px}.gal .b img,.gal .c img,.gal .d img,.gal .e img{aspect-ratio:4/3}
+figcaption{font-size:13px;color:var(--mu);margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;border-top:1px solid var(--ink)}
+.facts div{padding:22px 22px 0 0}.facts b{display:block;font-size:clamp(30px,3vw,44px);font-weight:500;letter-spacing:-.03em}.facts span{font-size:14.5px;color:var(--mu)}
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:48px;border-top:1px solid var(--ln)}
+.certs div{padding:20px 18px 20px 0;border-bottom:1px solid var(--ln)}.certs b{font-weight:500;display:block}.certs span{font-size:14px;color:var(--mu)}
+/* RFQ */
+.rfq{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,6vw,96px)}
+.rfq aside p{color:#2E3136}
+.ch{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--ln)}
+.ch li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--ln);align-items:center;text-decoration:none}
+.ch li a{display:flex;gap:14px;align-items:center;text-decoration:none;width:100%}
+.ch i{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:13px;color:#fff;flex:none}
+.ch small{display:block;color:var(--mu);font-size:13.5px}
+form .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.f{display:block;font-size:14px;color:#2E3136;margin:18px 0 6px}
+.in{width:100%;height:50px;border:1px solid rgba(13,14,16,.22);border-radius:var(--r);padding:0 14px;font-size:16px;background:#fff}
+textarea.in{height:auto;padding:12px 14px;resize:vertical}
+.in:focus{border-color:var(--ink);outline:0;box-shadow:0 0 0 3px rgba(31,75,255,.16)}.in[aria-invalid=true]{border-color:#D12E2E}
+.err{color:#D12E2E;font-size:13px;min-height:18px;margin-top:4px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{border:1px solid rgba(13,14,16,.22);border-radius:var(--r);padding:9px 14px;font-size:14.5px}.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.drop{border:1.5px dashed rgba(13,14,16,.3);border-radius:10px;padding:22px;text-align:center;font-size:14.5px;color:var(--mu);cursor:pointer;transition:.15s}
+.drop:hover,.drop.ov{border-color:var(--ac);background:var(--acs);color:var(--ink)}
+.drop b{color:var(--ink);font-weight:500}
+.files{list-style:none;padding:0;margin:10px 0 0;font-size:14px}.files li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--ln)}
+.files button{color:var(--mu)}
+.ok{background:var(--acs);border-radius:12px;padding:30px}
+.ok h3{font-size:30px;font-weight:500;letter-spacing:-.02em;margin:0 0 8px}
+.est{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:10px;overflow:hidden;margin:18px 0 6px}
+.est div{background:#fff;padding:14px}.est b{display:block;font-size:22px;font-weight:500}.est span{font-size:13px;color:var(--mu)}
+/* map */
+.map{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:56px}
+.mapbox{border-radius:12px;background:var(--sf);position:relative;overflow:hidden;min-height:380px}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.addr{display:grid;gap:0;border-top:1px solid var(--ink)}.addr div{padding:18px 0;border-bottom:1px solid var(--ln)}.addr b{display:block;font-weight:500;margin-bottom:4px}.addr span{color:var(--mu);font-size:15px}
+/* footer */
+footer{background:var(--ink);color:rgba(255,255,255,.72);padding:88px 0 110px;font-size:14.5px}
+footer .big{color:#fff;font-size:clamp(44px,8vw,128px);line-height:.92;letter-spacing:-.05em;font-weight:600;margin:0 0 64px}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;font-weight:500;margin:0 0 12px;font-size:14.5px}footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:#fff}
+footer .legal{border-top:1px solid rgba(255,255,255,.16);margin-top:56px;padding-top:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.5)}
+/* dock */
+.dock{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;flex-direction:column;gap:10px}
+.dock a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.dock a:hover{transform:translateY(-2px)}
+.zl{background:#0068FF}.ph{background:var(--ink)}.ms{background:#0A7CFF}
+.bar{display:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:8px;font-size:14.5px;opacity:0;transition:.25s;z-index:90;pointer-events:none;max-width:92vw}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1080px){.proc{grid-template-columns:repeat(3,1fr);row-gap:36px}.certs{grid-template-columns:repeat(3,1fr)}.spec{grid-template-columns:repeat(3,1fr)}.spec div:nth-child(n+4){display:none}}
+@media (max-width:900px){
+ .util .hide{display:none}
+ nav.mn{display:none;position:absolute;left:0;right:0;top:72px;background:#fff;flex-direction:column;gap:16px;padding:20px clamp(18px,4vw,48px) 28px;margin:0;border-bottom:1px solid var(--ln);font-size:19px}nav.mn.on{display:flex}
+ .mb{display:grid}header .btn,.lang{display:none}
+ .hrow,.sh,.svc,.panel,.cap,.rfq,.map{grid-template-columns:1fr}.himg{aspect-ratio:4/5}.spec{grid-template-columns:1fr 1fr}.spec div:nth-child(n+3){display:none}.spec div:nth-child(3){border-left:0}
+ .tabs{flex-direction:row;overflow-x:auto;gap:22px;border-bottom:1px solid var(--ln)}.tabs button{white-space:nowrap;border:0;font-size:17px}.tabs button span{display:none}.tabs button[aria-selected=true]::after{margin-bottom:-20px}
+ .panel img{aspect-ratio:4/3}
+ .ind{grid-template-columns:1fr 1fr}.ind figure:nth-child(even){margin-top:36px}
+ .proc{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}.gal .a{grid-column:1/-1;grid-row:auto}.gal .a img{min-height:0;aspect-ratio:4/3}
+ .facts{grid-template-columns:1fr 1fr;row-gap:24px}.certs{grid-template-columns:1fr 1fr}
+ form .g2{grid-template-columns:1fr}footer .cols{grid-template-columns:1fr 1fr}
+ .dock{display:none}
+ .bar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--ln);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+ .bar a{height:46px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;gap:6px;font-weight:500;font-size:14.5px;text-decoration:none}
+ .bar .z{background:#0068FF;color:#fff}.bar .c{box-shadow:inset 0 0 0 1px var(--ink)}.bar .q{background:var(--ink);color:#fff}
+ footer{padding-bottom:120px}.est{grid-template-columns:1fr}
+}
+@media (max-width:520px){.proc,.facts,.ind{grid-template-columns:1fr}.ind figure:nth-child(even){margin-top:0}.certs{grid-template-columns:1fr}.util .w{gap:14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="util"><div class="w"><span class="hide">KCN Quang Châu, Bắc Giang</span><span class="hide">Thứ 2 – Thứ 7 · 7:30–17:30</span><span class="sp"></span><a href="tel:02043688168">Hotline <b class="mono">0204 3688 168</b></a><a href="mailto:sales@trami-ems.vn" class="hide">sales@trami-ems.vn</a></div></div>
+<header id="hdr"><div class="w">
+ <a class="logo" href="#top" aria-label="TRAMI Electronics, về đầu trang"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0D0E10"/><path d="M10 12.5h20M20 12.5v11.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="28.5" r="3.6" fill="#1F4BFF"/><circle cx="20" cy="28.5" r="1.3" fill="#fff"/></svg><span class="wm">TRAMI<span>Electronics</span></span></a>
+ <nav class="mn" id="mn" aria-label="Điều hướng chính"><a href="#dich-vu">Dịch vụ</a><a href="#nang-luc">Năng lực</a><a href="#nganh">Lĩnh vực</a><a href="#nha-may">Nhà máy</a><a href="#lien-he">Liên hệ</a></nav>
+ <span class="sp"></span><span class="lang" aria-label="Ngôn ngữ"><b>VI</b> / EN</span><a class="btn sm" href="#bao-gia">Gửi yêu cầu báo giá</a>
+ <button class="mb" id="mbtn" aria-label="Mở menu" aria-expanded="false" aria-controls="mn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D0E10" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="w">
+ <h1>Lắp ráp bo mạch điện tử, <em>đúng chuẩn</em> từ mẫu đầu tiên</h1>
+ <div class="hrow"><p>TRAMI lắp ráp PCBA và thành phẩm cho các hãng thiết bị trong và ngoài nước: từ 10 bo mẫu đến 2 triệu điểm hàn mỗi ngày, kiểm tra AOI, X-ray và thử chức năng 100% trước khi xuất xưởng.</p>
+ <div class="cta"><a class="btn ac" href="#bao-gia">Báo giá trong 24 giờ</a><a class="btn ln" href="#nang-luc">Xem năng lực SMT</a></div></div>
+ <div class="himg"><img src="line.jpg" alt="Dây chuyền sản xuất tự động trong nhà máy" fetchpriority="high">
+  <div class="spec"><div><b class="mono">6</b><span>dây chuyền SMT</span></div><div><b class="mono">01005</b><span>linh kiện nhỏ nhất</span></div><div><b class="mono">0,35 mm</b><span>bước chân BGA</span></div><div><b class="mono">99,6%</b><span>tỷ lệ đạt lần đầu</span></div><div><b class="mono">48 h</b><span>giao bo mẫu nhanh</span></div></div></div>
+ <div class="trust"><span>Đạt chuẩn</span>
+  <span class="c"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>ISO 9001:2015</span>
+  <span class="c"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>IATF 16949</span>
+  <span class="c"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>ISO 13485</span>
+  <span class="c"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>IPC-A-610 Class 3</span>
+  <span class="c"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>RoHS · REACH</span></div>
+</div></section>
+
+<section class="sec" id="dich-vu"><div class="w">
+ <div class="sh"><div><p class="lb">Dịch vụ</p><h2>Một đầu mối, từ file Gerber đến thùng hàng</h2></div><p class="lead">Khách gửi thiết kế, TRAMI lo mua linh kiện, lắp ráp, kiểm thử, đóng gói và làm thủ tục xuất khẩu. Một kỹ sư dự án theo đơn hàng từ đầu đến cuối.</p></div>
+ <div class="svc"><div class="tabs" role="tablist" aria-label="Dịch vụ" id="tabs"></div><div id="panel" role="tabpanel"></div></div>
+</div></section>
+
+<section class="fb"><img src="chip.jpg" alt="Cận cảnh vi mạch và linh kiện dán trên bo mạch" loading="lazy"><div class="tx"><div class="w"><h2>Mỗi điểm hàn đều có ảnh AOI lưu theo số serial</h2></div></div></section>
+
+<section class="sec" id="nang-luc"><div class="w">
+ <div class="sh"><div><p class="lb">Năng lực kỹ thuật</p><h2>Thông số dây chuyền</h2></div><p class="lead">Gửi file Gerber và BOM, kỹ sư DFM kiểm tra khả năng sản xuất miễn phí trong 24 giờ, báo trước điểm có thể gây lỗi.</p></div>
+ <div class="cap">
+  <table><caption>Lắp ráp SMT</caption><tbody>
+   <tr><th scope="row">Máy gắp đặt</th><td>Fuji NXT III, Yamaha YSM20R</td></tr>
+   <tr><th scope="row">Tốc độ gắp đặt</th><td class="mono">95.000 CPH / line</td></tr>
+   <tr><th scope="row">Linh kiện nhỏ nhất</th><td class="mono">01005 (0,4 × 0,2 mm)</td></tr>
+   <tr><th scope="row">BGA, QFN</th><td class="mono">bước 0,35 mm</td></tr>
+   <tr><th scope="row">Kích thước bo</th><td class="mono">50×50 – 510×460 mm</td></tr>
+   <tr><th scope="row">In kem hàn, kiểm tra kem</th><td>DEK Horizon, SPI 3D Koh Young</td></tr>
+   <tr><th scope="row">Lò reflow</th><td>Heller 10 vùng, khí N₂</td></tr></tbody></table>
+  <table><caption>THT, kiểm thử, hoàn thiện</caption><tbody>
+   <tr><th scope="row">Hàn xuyên lỗ</th><td>Hàn sóng, hàn chọn lọc</td></tr>
+   <tr><th scope="row">Kiểm tra quang học</th><td>AOI 3D sau reflow, 100% bo</td></tr>
+   <tr><th scope="row">X-ray</th><td>Kiểm tra BGA, QFN, void</td></tr>
+   <tr><th scope="row">Kiểm thử điện</th><td>ICT, flying probe, FCT theo jig khách</td></tr>
+   <tr><th scope="row">Phủ bảo vệ</th><td>Conformal coating tự động</td></tr>
+   <tr><th scope="row">Truy xuất</th><td>Mã serial laser, MES theo từng bo</td></tr>
+   <tr><th scope="row">Đơn hàng nhỏ nhất</th><td class="mono">10 bo (mẫu NPI)</td></tr></tbody></table>
+ </div>
+</div></section>
+
+<section class="sec" id="nganh" style="padding-top:0"><div class="w">
+ <p class="lb">Lĩnh vực</p><h2>Bo mạch cho thiết bị cần chạy bền</h2>
+ <div class="ind">
+  <figure><img src="proto.jpg" alt="Bo mạch vi điều khiển và nhíp gắp linh kiện" loading="lazy"><h3>IoT và nhà thông minh</h3><p>Cảm biến, gateway, khoá cửa, công tắc thông minh.</p></figure>
+  <figure><img src="smd.jpg" alt="Cận cảnh tụ điện dán trên bo mạch xanh" loading="lazy"><h3>Điện tử ô tô, xe điện</h3><p>Bo điều khiển, sạc, đèn LED theo IATF 16949.</p></figure>
+  <figure><img src="clean.jpg" alt="Kỹ sư mặc đồ phòng sạch vận hành thiết bị" loading="lazy"><h3>Thiết bị y tế</h3><p>Lắp trong phòng sạch, hồ sơ theo ISO 13485.</p></figure>
+  <figure><img src="repair.jpg" alt="Kỹ thuật viên lắp ráp máy chủ" loading="lazy"><h3>Công nghiệp, viễn thông</h3><p>Bo nguồn, PLC, thiết bị mạng, box build hoàn chỉnh.</p></figure>
+ </div>
+</div></section>
+
+<section class="sec dk"><div class="w">
+ <div class="sh"><div><p class="lb">Quy trình</p><h2>Đơn hàng đi qua 6 bước, bước nào cũng có báo cáo</h2></div><p class="lead">Khách theo dõi tiến độ trên cổng khách hàng và nhận báo cáo chất lượng kèm mỗi lô.</p></div>
+ <ol class="proc">
+  <li><b>Bước 1 · 24 giờ</b><h3>Nhận file, báo giá</h3><p>Gerber, BOM, bản vẽ lắp. Báo giá chi tiết theo số lượng.</p></li>
+  <li><b>Bước 2 · 1–2 ngày</b><h3>Kiểm tra DFM</h3><p>Rà thiết kế, đề xuất chỉnh trước khi làm stencil.</p></li>
+  <li><b>Bước 3 · 3–15 ngày</b><h3>Mua linh kiện</h3><p>Từ nhà phân phối chính hãng, có chứng từ xuất xứ.</p></li>
+  <li><b>Bước 4 · 48 giờ</b><h3>Bo mẫu NPI</h3><p>Khách duyệt mẫu và báo cáo FAI trước khi chạy loạt.</p></li>
+  <li><b>Bước 5</b><h3>Sản xuất loạt</h3><p>SMT, THT, AOI, X-ray, ICT, FCT theo kế hoạch.</p></li>
+  <li><b>Bước 6</b><h3>Đóng gói, giao hàng</h3><p>Túi chống tĩnh điện, giao nội địa hoặc xuất khẩu.</p></li>
+ </ol>
+</div></section>
+
+<section class="sec" id="nha-may"><div class="w">
+ <div class="sh"><div><p class="lb">Nhà máy</p><h2>12.000 m² tại Bắc Giang, cách Hà Nội 45 phút</h2></div><p class="lead">Nhà xưởng kiểm soát tĩnh điện toàn khu, phòng sạch ISO 7 cho dòng y tế, kho linh kiện có tủ chống ẩm và quản lý MSL.</p></div>
+ <div class="gal">
+  <figure class="a"><img src="worker.jpg" alt="Công nhân vận hành máy trong xưởng" loading="lazy"></figure>
+  <figure class="b"><img src="pnp.jpg" alt="Đầu gắp linh kiện trên máy SMT" loading="lazy"><figcaption>Máy gắp đặt linh kiện</figcaption></figure>
+  <figure class="c"><img src="staff.jpg" alt="Nhân viên kiểm soát chất lượng tại bàn làm việc" loading="lazy"><figcaption>Kiểm soát chất lượng đầu ra</figcaption></figure>
+  <figure class="d" style="grid-column:2/4"><img src="clean.jpg" alt="Khu phòng sạch" loading="lazy" style="aspect-ratio:16/7"><figcaption>Phòng sạch ISO 7</figcaption></figure>
+ </div>
+ <div class="facts"><div><b class="mono">2015</b><span>thành lập</span></div><div><b class="mono">450+</b><span>kỹ sư và công nhân</span></div><div><b class="mono">2 triệu</b><span>điểm hàn mỗi ngày</span></div><div><b class="mono">18</b><span>quốc gia nhận hàng</span></div></div>
+ <div class="certs"><div><b>ISO 9001:2015</b><span>Quản lý chất lượng</span></div><div><b>IATF 16949</b><span>Linh kiện ô tô</span></div><div><b>ISO 13485</b><span>Thiết bị y tế</span></div><div><b>ISO 14001</b><span>Môi trường</span></div><div><b>IPC-A-610</b><span>Đánh giá mối hàn Class 3</span></div></div>
+</div></section>
+
+<section class="sec" id="bao-gia" style="background:var(--sf)"><div class="w rfq">
+ <aside><p class="lb">Yêu cầu báo giá</p><h2>Gửi file, nhận báo giá trong 24 giờ</h2><p class="lead" style="font-size:17px">Thông tin thiết kế của khách được bảo mật theo thoả thuận NDA, ký ngay khi nhận file nếu khách yêu cầu.</p>
+  <ul class="ch">
+   <li><a href="https://zalo.me/" target="_blank" rel="noopener"><i class="zl">Zalo</i><span>Nhắn Zalo kỹ sư kinh doanh<small>Phản hồi trong 15 phút giờ hành chính</small></span></a></li>
+   <li><a href="tel:02043688168"><i class="ph">Gọi</i><span class="mono" style="font-family:inherit">0204 3688 168<small>Thứ 2 – Thứ 7, 7:30–17:30</small></span></a></li>
+   <li><a href="mailto:sales@trami-ems.vn"><i style="background:#5C6066">Mail</i><span>sales@trami-ems.vn<small>Gửi file lớn qua email hoặc link Drive</small></span></a></li>
+  </ul></aside>
+ <div id="rfqbox"></div>
+</div></section>
+
+<section class="sec" id="lien-he"><div class="w">
+ <p class="lb">Liên hệ</p><h2>Ghé thăm nhà máy</h2>
+ <div class="map">
+  <div class="mapbox" role="img" aria-label="Sơ đồ vị trí nhà máy tại KCN Quang Châu, Bắc Giang"><svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 300 C120 260 220 250 330 200 S520 110 620 80" stroke="#fff" stroke-width="14" fill="none"/><path d="M-10 300 C120 260 220 250 330 200 S520 110 620 80" stroke="#C9CDD2" stroke-width="2" fill="none" stroke-dasharray="8 8"/><path d="M60 -10 L170 390" stroke="#fff" stroke-width="9" fill="none"/><path d="M420 -10 C400 120 440 260 380 390" stroke="#fff" stroke-width="7" fill="none"/><rect x="282" y="132" width="96" height="62" rx="4" fill="#E2E5E8"/><rect x="200" y="210" width="70" height="44" rx="4" fill="#E2E5E8"/><rect x="392" y="200" width="80" height="52" rx="4" fill="#E2E5E8"/><text x="470" y="72" font-size="13" fill="#5C6066" font-family="Geist,sans-serif">QL1A · Cao tốc Hà Nội – Bắc Giang</text><circle cx="330" cy="163" r="24" fill="#1F4BFF" opacity=".15"/><circle cx="330" cy="163" r="9" fill="#1F4BFF"/><circle cx="330" cy="163" r="3.5" fill="#fff"/><text x="346" y="150" font-size="15" font-weight="600" fill="#0D0E10" font-family="Geist,sans-serif">TRAMI Electronics</text></svg>
+   <a class="btn sm wl" style="position:absolute;left:18px;bottom:18px" href="https://www.google.com/maps/search/?api=1&query=KCN+Quang+Chau+Viet+Yen+Bac+Giang" target="_blank" rel="noopener">Mở Google Maps</a></div>
+  <div class="addr"><div><b>Nhà máy</b><span>Lô C4, KCN Quang Châu, thị xã Việt Yên, tỉnh Bắc Giang</span></div><div><b>Văn phòng kinh doanh</b><span>Tầng 12, toà nhà Thành Công, 80 Dịch Vọng Hậu, Cầu Giấy, Hà Nội</span></div><div><b>Giờ làm việc</b><span>Thứ 2 – Thứ 7, 7:30–17:30. Sản xuất 3 ca, 24/7</span></div><div><b>Hotline · Email</b><span class="mono">0204 3688 168</span> · <span>sales@trami-ems.vn</span></div></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="w"><p class="big">TRAMI<br>Electronics</p>
+ <div class="cols"><div><p style="max-width:40ch;margin:0">Công ty TNHH Điện tử TRAMI Việt Nam. Lắp ráp bo mạch điện tử PCBA, box build và kiểm thử cho nhà sản xuất thiết bị.</p></div>
+ <div><h4>Dịch vụ</h4><a href="#dich-vu">Lắp ráp SMT</a><a href="#dich-vu">Hàn xuyên lỗ</a><a href="#dich-vu">Box build</a><a href="#dich-vu">Kiểm thử ICT, FCT</a></div>
+ <div><h4>Công ty</h4><a href="#nha-may">Nhà máy</a><a href="#nha-may">Chứng nhận</a><a href="#lien-he">Tuyển dụng</a><a href="#lien-he">Liên hệ</a></div>
+ <div><h4>Kết nối</h4><a href="https://zalo.me/" target="_blank" rel="noopener">Zalo</a><a href="#lien-he">Facebook</a><a href="#lien-he">LinkedIn</a><a href="mailto:sales@trami-ems.vn">sales@trami-ems.vn</a></div></div>
+ <div class="legal"><span>© 2026 Công ty TNHH Điện tử TRAMI Việt Nam</span><span>Chính sách bảo mật · Điều khoản</span></div></div></footer>
+
+<div class="dock" aria-label="Liên hệ nhanh"><a class="zl" href="https://zalo.me/" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a><a class="ph" href="tel:02043688168" aria-label="Gọi hotline"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></a></div>
+<nav class="bar" aria-label="Liên hệ nhanh"><a class="z" href="https://zalo.me/" target="_blank" rel="noopener">Zalo</a><a class="c" href="tel:02043688168">Gọi ngay</a><a class="q" href="#bao-gia">Báo giá 24h</a></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SV=[
+ ['smt','Lắp ráp SMT','PCBA','pnp.jpg','Máy gắp đặt linh kiện trên dây chuyền SMT','Lắp linh kiện dán từ 01005 đến BGA bước 0,35 mm trên 6 dây chuyền tự động. Kiểm tra kem hàn 3D trước reflow, AOI 3D sau reflow cho 100% bo.',[['Dây chuyền','6 line Fuji, Yamaha'],['Công suất','2 triệu điểm hàn/ngày'],['Bo hai mặt, bo dẻo','Có'],['Tỷ lệ đạt lần đầu','99,6%']]],
+ ['tht','Hàn xuyên lỗ','THT','repair.jpg','Kỹ thuật viên lắp linh kiện vào bo mạch','Hàn sóng cho bo nhiều linh kiện cắm, hàn chọn lọc cho bo hỗn hợp SMT và THT, hàn tay cho linh kiện đặc biệt bởi thợ có chứng chỉ IPC J-STD-001.',[['Hàn sóng','2 máy, khí N₂'],['Hàn chọn lọc','Có'],['Thợ hàn tay','Chứng chỉ IPC J-STD-001'],['Phủ bảo vệ','Conformal coating']]],
+ ['box','Lắp ráp thành phẩm','Box build','staff.jpg','Nhân viên kiểm tra sản phẩm tại bàn làm việc','Lắp bo vào vỏ, đi dây, nạp firmware, dán nhãn, đóng hộp theo quy cách của khách. Hàng ra khỏi xưởng là bán được ngay.',[['Đi dây, bó cáp','Có'],['Nạp firmware','Theo phiên bản khách duyệt'],['Đóng gói','Hộp, thùng theo thiết kế khách'],['Giao hàng','Nội địa, xuất khẩu FOB, DAP']]],
+ ['test','Kiểm thử','ICT · FCT','clean.jpg','Kỹ sư vận hành thiết bị kiểm thử','Kiểm tra mạch bằng ICT hoặc flying probe, thử chức năng FCT bằng jig thiết kế riêng, X-ray cho BGA. Kết quả lưu theo số serial từng bo.',[['ICT, flying probe','Có'],['FCT','Thiết kế jig theo sản phẩm'],['X-ray','Kiểm tra void BGA, QFN'],['Burn-in','Theo yêu cầu']]],
+ ['npi','Bo mẫu nhanh','NPI','proto.jpg','Bo mạch mẫu và nhíp gắp vi mạch','Làm bo mẫu từ 10 cái trong 48 giờ khi đủ linh kiện, kèm báo cáo DFM và FAI để chuyển sang sản xuất loạt không phải sửa lại.',[['Số lượng','Từ 10 bo'],['Thời gian','48 giờ khi đủ linh kiện'],['Báo cáo','DFM, FAI'],['Mua linh kiện','Digi-Key, Mouser, Arrow, WPG']]]];
+let cur='smt';
+function tabs(){$('#tabs').innerHTML=SV.map(s=>`<button role="tab" id="t-${s[0]}" aria-controls="panel" aria-selected="${s[0]===cur}" tabindex="${s[0]===cur?0:-1}" data-tab="${s[0]}">${s[1]}<span>${s[2]}</span></button>`).join('');
+ const s=SV.find(x=>x[0]===cur);$('#panel').setAttribute('aria-labelledby','t-'+cur);
+ $('#panel').innerHTML=`<div class="panel"><img src="${s[3]}" alt="${s[4]}"><div><h3>${s[1]}</h3><p>${s[5]}</p><dl class="kv">${s[6].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><p style="margin-top:24px"><a class="btn sm" href="#bao-gia" data-svc="${s[1]}">Báo giá ${s[1].toLowerCase()}</a></p></div></div>`}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){cur=b.dataset.tab;tabs();$('#t-'+cur).focus()}});
+$('#tabs').addEventListener('keydown',e=>{const i=SV.findIndex(x=>x[0]===cur);let n=null;if(['ArrowDown','ArrowRight'].includes(e.key))n=(i+1)%SV.length;if(['ArrowUp','ArrowLeft'].includes(e.key))n=(i-1+SV.length)%SV.length;if(n!==null){e.preventDefault();cur=SV[n][0];tabs();$('#t-'+cur).focus()}});
+tabs();
+/* RFQ */
+const pick={svc:'Lắp ráp SMT'};let files=[];
+function rfq(){files=[];$('#rfqbox').innerHTML=`<form id="frq" novalidate>
+ <label class="f" id="l-svc">Dịch vụ cần báo giá</label><div class="seg" role="group" aria-labelledby="l-svc" data-k="svc">${SV.map(s=>`<button type="button" aria-pressed="${pick.svc===s[1]}">${s[1]}</button>`).join('')}</div>
+ <div class="g2"><div><label class="f" for="qty">Số lượng bo</label><input class="in mono" id="qty" inputmode="numeric" placeholder="VD: 1000"><div class="err" id="e-qty"></div></div>
+ <div><label class="f" for="side">Số mặt lắp linh kiện</label><select class="in" id="side"><option>1 mặt</option><option selected>2 mặt</option></select></div></div>
+ <div class="g2"><div><label class="f" for="parts">Số linh kiện trên 1 bo (ước tính)</label><input class="in mono" id="parts" inputmode="numeric" placeholder="VD: 250"></div>
+ <div><label class="f" for="src">Linh kiện</label><select class="in" id="src"><option>TRAMI mua trọn gói</option><option>Khách cấp một phần</option><option>Khách cấp toàn bộ</option></select></div></div>
+ <div id="est" aria-live="polite"></div>
+ <label class="f">File Gerber, BOM, bản vẽ</label><div class="drop" id="drop" tabindex="0" role="button" aria-describedby="dh"><b>Kéo thả file vào đây</b> hoặc bấm để chọn<div id="dh" style="font-size:13px;margin-top:4px">.zip, .rar, .xlsx, .csv, .pdf · tối đa 50 MB</div><input type="file" id="fi" multiple class="sr" tabindex="-1" accept=".zip,.rar,.7z,.xlsx,.xls,.csv,.pdf,.gbr,.txt"></div><ul class="files" id="fl"></ul>
+ <div class="g2"><div><label class="f" for="nm">Họ tên</label><input class="in" id="nm" autocomplete="name"><div class="err" id="e-nm"></div></div><div><label class="f" for="co">Công ty</label><input class="in" id="co" autocomplete="organization"></div></div>
+ <div class="g2"><div><label class="f" for="pn">Số điện thoại / Zalo</label><input class="in mono" id="pn" inputmode="tel" autocomplete="tel"><div class="err" id="e-pn"></div></div><div><label class="f" for="em">Email</label><input class="in" id="em" type="email" autocomplete="email"><div class="err" id="e-em"></div></div></div>
+ <label class="f" for="mst">Mã số thuế (để xuất hoá đơn VAT, không bắt buộc)</label><input class="in mono" id="mst" inputmode="numeric"><div class="err" id="e-mst"></div>
+ <label class="f" for="nt">Yêu cầu thêm</label><textarea class="in" id="nt" rows="3" placeholder="Tiêu chuẩn IPC, thời gian giao, yêu cầu kiểm thử…"></textarea>
+ <label style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:16px 0 20px"><input type="checkbox" id="nda" style="margin-top:4px"> Tôi cần ký NDA trước khi gửi thiết kế chi tiết</label>
+ <button class="btn ac" style="width:100%">Gửi yêu cầu báo giá</button></form>`;
+ $$('[data-k]').forEach(g=>$$('button',g).forEach(b=>b.onclick=()=>{$$('button',g).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');pick[g.dataset.k]=b.textContent;est()}));
+ ['qty','parts','side','src'].forEach(id=>$('#'+id).addEventListener('input',est));
+ const dr=$('#drop'),fi=$('#fi');dr.onclick=()=>fi.click();dr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};
+ ['dragenter','dragover'].forEach(k=>dr.addEventListener(k,e=>{e.preventDefault();dr.classList.add('ov')}));['dragleave','drop'].forEach(k=>dr.addEventListener(k,e=>{e.preventDefault();dr.classList.remove('ov')}));
+ dr.addEventListener('drop',e=>addF(e.dataTransfer.files));fi.onchange=()=>{addF(fi.files);fi.value=''};
+ $('#frq').onsubmit=submit}
+function addF(list){for(const f of list){if(f.size>50*1024*1024){toast(f.name+' lớn hơn 50 MB, gửi qua email hoặc link Drive');continue}if(!files.some(x=>x.name===f.name))files.push(f)}drawF()}
+function drawF(){$('#fl').innerHTML=files.map((f,i)=>`<li><span>${esc(f.name)} <span style="color:var(--mu)">· ${(f.size/1024/1024).toFixed(f.size>1048576?1:2)} MB</span></span><button type="button" data-rm="${i}" aria-label="Bỏ file ${esc(f.name)}">Bỏ</button></li>`).join('');$$('[data-rm]').forEach(b=>b.onclick=()=>{files.splice(+b.dataset.rm,1);drawF()})}
+function est(){const q=+($('#qty').value.replace(/\D/g,'')||0),p=+($('#parts').value.replace(/\D/g,'')||0);const box=$('#est');
+ if(!q||!p){box.innerHTML='';return}
+ const sides=$('#side').value.startsWith('2')?2:1;const pts=q*p;const days=Math.max(2,Math.ceil(pts/1800000))+(sides-1)+( $('#src').selectedIndex===0?10:0);
+ const lines=Math.min(6,Math.max(1,Math.ceil(pts/2000000)));
+ box.innerHTML=`<div class="est"><div><b class="mono">${pts.toLocaleString('vi-VN')}</b><span>điểm hàn cần lắp</span></div><div><b class="mono">${lines}</b><span>dây chuyền phù hợp</span></div><div><b class="mono">~${days} ngày</b><span>thời gian giao dự kiến</span></div></div><p style="font-size:13px;color:var(--mu);margin:0">Ước tính sơ bộ, kỹ sư gửi báo giá chính xác sau khi xem file.</p>`}
+function submit(e){e.preventDefault();let first=null;const set=(id,m)=>{$('#e-'+id).textContent=m;$('#'+id).setAttribute('aria-invalid',!!m);if(m&&!first)first=$('#'+id)};
+ const q=$('#qty').value.replace(/\D/g,''),nm=$('#nm').value.trim(),pn=$('#pn').value.replace(/[\s.]/g,''),em=$('#em').value.trim(),mst=$('#mst').value.replace(/\D/g,'');
+ set('qty',!q||+q<1?'Nhập số lượng bo cần làm':'');set('nm',nm.length<2?'Nhập họ tên người liên hệ':'');
+ set('pn',/^(0|\+84)\d{9,10}$/.test(pn)?'':'Số điện thoại chưa đúng, ví dụ 0912 345 678');
+ set('em',em&&!/^\S+@\S+\.\S+$/.test(em)?'Email chưa đúng định dạng':'');
+ set('mst',mst&&!/^(\d{10}|\d{13})$/.test(mst)?'Mã số thuế gồm 10 hoặc 13 chữ số':'');
+ if(first){first.focus();return}
+ const code='RFQ-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+String(Math.floor(Math.random()*900)+100);
+ $('#rfqbox').innerHTML=`<div class="ok" role="status" tabindex="-1" id="okb"><p class="lb mono" style="margin:0 0 8px">${code}</p><h3>Đã nhận yêu cầu của ${esc(nm)}</h3><p style="margin:0 0 18px">Kỹ sư kinh doanh sẽ gọi số <span class="mono">${esc($('#pn')?$('#pn').value:pn)}</span> và gửi báo giá ${esc(pick.svc.toLowerCase())} cho ${Number(q).toLocaleString('vi-VN')} bo trong 24 giờ làm việc.${files.length?` Đã nhận ${files.length} file.`:' Anh chị có thể gửi thêm file qua Zalo hoặc email.'}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sm" href="https://zalo.me/" target="_blank" rel="noopener" style="background:#0068FF">Nhắn Zalo kèm mã ${code}</a><button class="btn ln sm" id="again">Gửi yêu cầu khác</button></div></div>`;
+ $('#okb').focus();$('#again').onclick=rfq}
+document.addEventListener('click',e=>{const s=e.target.closest('[data-svc]');if(s){pick.svc=s.dataset.svc;rfq()}
+ if(e.target.closest('#mbtn')){const n=$('#mn');n.classList.toggle('on');$('#mbtn').setAttribute('aria-expanded',n.classList.contains('on'))}else if(e.target.closest('#mn a'))$('#mn').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#mn').classList.remove('on')});
+addEventListener('scroll',()=>$('#hdr').classList.toggle('sc',scrollY>140),{passive:true});
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
+rfq();
+</script>
+</body>
+</html>
