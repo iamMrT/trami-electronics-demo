@@ -27,9 +27,9 @@ header .w{display:flex;align-items:center;height:72px;gap:28px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
 .logo svg{height:30px;width:auto}
 .logo .wm{font-weight:600;font-size:19px;letter-spacing:.06em}.logo .wm span{font-weight:400;color:var(--mu);letter-spacing:0;font-size:14px;margin-left:6px}
-nav.mn{display:flex;gap:26px;font-size:15px;margin-left:18px}nav.mn a{text-decoration:none;color:#33363B}nav.mn a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:7px}
+nav.mn{display:flex;gap:26px;font-size:15px;margin-left:18px}nav.mn a{text-decoration:none;color:#33363B;white-space:nowrap}nav.mn a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:7px}
 header .sp{flex:1}
-.lang{font-size:14px;color:var(--mu)}.lang b{color:var(--ink);font-weight:500}
+.lang{font-size:14px;color:var(--mu);white-space:nowrap}.lang b{color:var(--ink);font-weight:500}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:var(--r);font-weight:500;font-size:15px;background:var(--ink);color:#fff;text-decoration:none;white-space:nowrap;transition:background .15s}
 .btn:hover{background:var(--ac)}.btn.ac{background:var(--ac)}.btn.ac:hover{background:#163BD6}
 .btn.ln{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.btn.ln:hover{background:var(--sf)}
@@ -144,10 +144,12 @@ footer .legal{border-top:1px solid rgba(255,255,255,.16);margin-top:56px;padding
 .bar{display:none}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:8px;font-size:14.5px;opacity:0;transition:.25s;z-index:90;pointer-events:none;max-width:92vw}.toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:1080px){.proc{grid-template-columns:repeat(3,1fr);row-gap:36px}.certs{grid-template-columns:repeat(3,1fr)}.spec{grid-template-columns:repeat(3,1fr)}.spec div:nth-child(n+4){display:none}}
-@media (max-width:900px){
- .util .hide{display:none}
+@media (max-width:1100px){
  nav.mn{display:none;position:absolute;left:0;right:0;top:72px;background:#fff;flex-direction:column;gap:16px;padding:20px clamp(18px,4vw,48px) 28px;margin:0;border-bottom:1px solid var(--ln);font-size:19px}nav.mn.on{display:flex}
- .mb{display:grid}header .btn,.lang{display:none}
+ .mb{display:grid}.lang{display:none}
+}
+@media (max-width:900px){
+ .util .hide{display:none}header .btn{display:none}
  .hrow,.sh,.svc,.panel,.cap,.rfq,.map{grid-template-columns:1fr}.himg{aspect-ratio:4/5}.spec{grid-template-columns:1fr 1fr}.spec div:nth-child(n+3){display:none}.spec div:nth-child(3){border-left:0}
  .tabs{flex-direction:row;overflow-x:auto;gap:22px;border-bottom:1px solid var(--ln)}.tabs button{white-space:nowrap;border:0;font-size:17px}.tabs button span{display:none}.tabs button[aria-selected=true]::after{margin-bottom:-20px}
  .panel img{aspect-ratio:4/3}
@@ -287,11 +289,11 @@ footer .legal{border-top:1px solid rgba(255,255,255,.16);margin-top:56px;padding
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SV=[
- ['smt','Lắp ráp SMT','PCBA','pnp.jpg','Máy gắp đặt linh kiện trên dây chuyền SMT','Lắp linh kiện dán từ 01005 đến BGA bước 0,35 mm trên 6 dây chuyền tự động. Kiểm tra kem hàn 3D trước reflow, AOI 3D sau reflow cho 100% bo.',[['Dây chuyền','6 line Fuji, Yamaha'],['Công suất','2 triệu điểm hàn/ngày'],['Bo hai mặt, bo dẻo','Có'],['Tỷ lệ đạt lần đầu','99,6%']]],
- ['tht','Hàn xuyên lỗ','THT','repair.jpg','Kỹ thuật viên lắp linh kiện vào bo mạch','Hàn sóng cho bo nhiều linh kiện cắm, hàn chọn lọc cho bo hỗn hợp SMT và THT, hàn tay cho linh kiện đặc biệt bởi thợ có chứng chỉ IPC J-STD-001.',[['Hàn sóng','2 máy, khí N₂'],['Hàn chọn lọc','Có'],['Thợ hàn tay','Chứng chỉ IPC J-STD-001'],['Phủ bảo vệ','Conformal coating']]],
- ['box','Lắp ráp thành phẩm','Box build','staff.jpg','Nhân viên kiểm tra sản phẩm tại bàn làm việc','Lắp bo vào vỏ, đi dây, nạp firmware, dán nhãn, đóng hộp theo quy cách của khách. Hàng ra khỏi xưởng là bán được ngay.',[['Đi dây, bó cáp','Có'],['Nạp firmware','Theo phiên bản khách duyệt'],['Đóng gói','Hộp, thùng theo thiết kế khách'],['Giao hàng','Nội địa, xuất khẩu FOB, DAP']]],
- ['test','Kiểm thử','ICT · FCT','clean.jpg','Kỹ sư vận hành thiết bị kiểm thử','Kiểm tra mạch bằng ICT hoặc flying probe, thử chức năng FCT bằng jig thiết kế riêng, X-ray cho BGA. Kết quả lưu theo số serial từng bo.',[['ICT, flying probe','Có'],['FCT','Thiết kế jig theo sản phẩm'],['X-ray','Kiểm tra void BGA, QFN'],['Burn-in','Theo yêu cầu']]],
- ['npi','Bo mẫu nhanh','NPI','proto.jpg','Bo mạch mẫu và nhíp gắp vi mạch','Làm bo mẫu từ 10 cái trong 48 giờ khi đủ linh kiện, kèm báo cáo DFM và FAI để chuyển sang sản xuất loạt không phải sửa lại.',[['Số lượng','Từ 10 bo'],['Thời gian','48 giờ khi đủ linh kiện'],['Báo cáo','DFM, FAI'],['Mua linh kiện','Digi-Key, Mouser, Arrow, WPG']]]];
+ ['smt','Lắp ráp SMT','PCBA','img/pnp.jpg','Máy gắp đặt linh kiện trên dây chuyền SMT','Lắp linh kiện dán từ 01005 đến BGA bước 0,35 mm trên 6 dây chuyền tự động. Kiểm tra kem hàn 3D trước reflow, AOI 3D sau reflow cho 100% bo.',[['Dây chuyền','6 line Fuji, Yamaha'],['Công suất','2 triệu điểm hàn/ngày'],['Bo hai mặt, bo dẻo','Có'],['Tỷ lệ đạt lần đầu','99,6%']]],
+ ['tht','Hàn xuyên lỗ','THT','img/repair.jpg','Kỹ thuật viên lắp linh kiện vào bo mạch','Hàn sóng cho bo nhiều linh kiện cắm, hàn chọn lọc cho bo hỗn hợp SMT và THT, hàn tay cho linh kiện đặc biệt bởi thợ có chứng chỉ IPC J-STD-001.',[['Hàn sóng','2 máy, khí N₂'],['Hàn chọn lọc','Có'],['Thợ hàn tay','Chứng chỉ IPC J-STD-001'],['Phủ bảo vệ','Conformal coating']]],
+ ['box','Lắp ráp thành phẩm','Box build','img/staff.jpg','Nhân viên kiểm tra sản phẩm tại bàn làm việc','Lắp bo vào vỏ, đi dây, nạp firmware, dán nhãn, đóng hộp theo quy cách của khách. Hàng ra khỏi xưởng là bán được ngay.',[['Đi dây, bó cáp','Có'],['Nạp firmware','Theo phiên bản khách duyệt'],['Đóng gói','Hộp, thùng theo thiết kế khách'],['Giao hàng','Nội địa, xuất khẩu FOB, DAP']]],
+ ['test','Kiểm thử','ICT · FCT','img/clean.jpg','Kỹ sư vận hành thiết bị kiểm thử','Kiểm tra mạch bằng ICT hoặc flying probe, thử chức năng FCT bằng jig thiết kế riêng, X-ray cho BGA. Kết quả lưu theo số serial từng bo.',[['ICT, flying probe','Có'],['FCT','Thiết kế jig theo sản phẩm'],['X-ray','Kiểm tra void BGA, QFN'],['Burn-in','Theo yêu cầu']]],
+ ['npi','Bo mẫu nhanh','NPI','img/proto.jpg','Bo mạch mẫu và nhíp gắp vi mạch','Làm bo mẫu từ 10 cái trong 48 giờ khi đủ linh kiện, kèm báo cáo DFM và FAI để chuyển sang sản xuất loạt không phải sửa lại.',[['Số lượng','Từ 10 bo'],['Thời gian','48 giờ khi đủ linh kiện'],['Báo cáo','DFM, FAI'],['Mua linh kiện','Digi-Key, Mouser, Arrow, WPG']]]];
 let cur='smt';
 function tabs(){$('#tabs').innerHTML=SV.map(s=>`<button role="tab" id="t-${s[0]}" aria-controls="panel" aria-selected="${s[0]===cur}" tabindex="${s[0]===cur?0:-1}" data-tab="${s[0]}">${s[1]}<span>${s[2]}</span></button>`).join('');
  const s=SV.find(x=>x[0]===cur);$('#panel').setAttribute('aria-labelledby','t-'+cur);
